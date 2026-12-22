@@ -1,0 +1,298 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Onest";
+  src: url("/media/fonts/onest_variable-s.p.03yf3q21tay-w.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --bg-obsidian: #080808;
+  --surface-dark: #111111;
+  --gold-primary: #e8ab36;
+  --gold-bright: #f6c453;
+  --gold-deep: #b87c18;
+  --text-main: #f5f5f5;
+  --text-muted: #9ca3af;
+}
+
+html {
+  background-color: var(--bg-obsidian);
+  color: var(--text-main);
+  font-family: "Onest", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+body {
+  background-color: var(--bg-obsidian);
+  color: var(--text-main);
+  margin: 0;
+  padding: 0;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Architectural subtle tick grid */
+.bg-ticks {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 120px 120px;
+}
+
+/* Dotted radial halftone amber flare */
+.flare-dots {
+  background-image: radial-gradient(rgba(232, 171, 54, 0.34) 1px, transparent 1.25px);
+  background-size: 10px 10px;
+  mask-image: radial-gradient(ellipse 68% 60% at 50% 62%, black 20%, rgba(0, 0, 0, 0.55) 55%, transparent 82%);
+  -webkit-mask-image: radial-gradient(ellipse 68% 60% at 50% 62%, black 20%, rgba(0, 0, 0, 0.55) 55%, transparent 82%);
+}
+
+.amber-glow {
+  background: radial-gradient(ellipse 62% 50% at 50% 60%, rgba(232, 171, 54, 0.16), rgba(184, 124, 24, 0.06) 55%, transparent 80%);
+}
+
+/* Falling vertical light streaks */
+@keyframes fallLine {
+  0% {
+    transform: translateY(-20vh);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.55;
+  }
+  85% {
+    opacity: 0.45;
+  }
+  100% {
+    transform: translateY(115vh);
+    opacity: 0;
+  }
+}
+
+.falling-line {
+  position: absolute;
+  top: 0;
+  width: 1px;
+  height: 110px;
+  background: linear-gradient(to bottom, transparent, rgba(255, 255, 255, 0.65), transparent);
+  animation: fallLine 7s linear infinite;
+  pointer-events: none;
+}
+
+/* Header & Toast diagonal shine sweep */
+@keyframes shineSweep {
+  0% {
+    transform: translateX(-140%) skewX(-22deg);
+  }
+  45%,
+  100% {
+    transform: translateX(260%) skewX(-22deg);
+  }
+}
+
+.shine-sweep::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.25), transparent);
+  animation: shineSweep 4.6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* Hero orbital keyframes (hand-authored CSS 3D motion) */
+@keyframes heroRaysSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes heroSealSpin {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes heroHaloPulse {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes heroCrestPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.68);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes heroOrbitInner {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes heroOrbitOuter {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes heroCounterInner {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+@keyframes heroCounterOuter {
+  from {
+    transform: rotate(-360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes heroCoinDance {
+  0%,
+  100% {
+    transform: perspective(600px) rotateX(-6deg) rotateY(-12deg) scale(1);
+  }
+  50% {
+    transform: perspective(600px) rotateX(8deg) rotateY(14deg) scale(1.05);
+  }
+}
+
+@keyframes nudgeWobble {
+  0%,
+  100% {
+    transform: rotate(-5deg) translateY(0px);
+  }
+  50% {
+    transform: rotate(6deg) translateY(-3px);
+  }
+}
+
+@keyframes marqueeScroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 42s linear infinite;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+/* Circular 3D Carousel */
+.cc-viewport {
+  perspective: 2500px;
+  perspective-origin: 50% 48%;
+  overflow: hidden;
+  user-select: none;
+  touch-action: pan-y;
+}
+
+.cc-stage {
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.cc-ring {
+  position: relative;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.cc-card {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform-style: preserve-3d;
+}
+
+.cc-strip {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  backface-visibility: hidden;
+  overflow: hidden;
+}
+
+/* Split-flap countdown animations */
+@keyframes flipDownTop {
+  0% {
+    transform: rotateX(0deg);
+  }
+  100% {
+    transform: rotateX(-90deg);
+  }
+}
+
+@keyframes flipUpBottom {
+  0% {
+    transform: rotateX(90deg);
+  }
+  100% {
+    transform: rotateX(0deg);
+  }
+}
+
+.flip-down-anim {
+  transform-origin: bottom center;
+  animation: flipDownTop 0.3s ease-in forwards;
+}
+
+.flip-up-anim {
+  transform-origin: top center;
+  animation: flipUpBottom 0.3s ease-out forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .falling-line,
+  .marquee-track,
+  .shine-sweep::after {
+    animation: none !important;
+  }
+}
